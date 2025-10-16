@@ -1,13 +1,20 @@
 import { nanoid } from 'nanoid'
 import Confetti from 'react-confetti'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Die from './components/Die'
 
 export default function App() {
   const [dice, setDice] = useState(generateAllNewDice())
+  const newGameRef = useRef(null)
 
   const gameWon = dice.every(die => die.value === dice[0].value)
     && dice.every(die => die.isHeld === true)
+
+  useEffect(() => {
+    if(gameWon && newGameRef.current){
+      newGameRef.current.focus();
+    }
+  }, [gameWon])
 
   function generateAllNewDice() {
     return new Array(10)
@@ -57,7 +64,7 @@ export default function App() {
         <div className='dice-container'>
           {diceElements}
         </div>
-        <button onClick={roll} className='rollBtn'>
+        <button ref={newGameRef} onClick={roll} className='rollBtn'>
           {gameWon ? "New Game" : "Roll"}
         </button>
       </main>
