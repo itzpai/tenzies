@@ -60,7 +60,7 @@ export default function App() {
           <h1>Tenzies</h1>
           <p>Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
         </div>
-        {gameWon && <p className='congrats'>Congratulations! You have won the game.</p>}
+        {gameWon && <p className='congrats' aria-live='polite'>Congratulations! You have won the game.</p>}
         <div className='dice-container'>
           {diceElements}
         </div>

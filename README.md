@@ -1,16 +1,40 @@
-# React + Vite
+### Tenzies — React Dice Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple Tenzies game built with React and Vite. Players roll ten dice and strategically “hold” dice until all show the same value. When all dice are held and match, a win is triggered and confetti is displayed. The project was created as part of a learning journey in modern React development.
 
-Currently, two official plugins are available:
+## Features
+- **Core gameplay**: Roll dice, toggle hold per die, win when all dice match.
+- **Win state**: Automatic detection with celebratory confetti and clear CTA to start a new game.
+- **Keyboard focus**: The “New Game” button is focused automatically after a win for quick replay.
+- **Lightweight IDs**: Stable die identity managed via `nanoid`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- **React** (functional components with hooks)
+- **Vite** (fast dev server and build)
+- **react-confetti** (win animation)
+- **nanoid** (unique IDs)
 
-## React Compiler
+## Project Structure
+- `src/App.jsx`: Main game logic, state, win detection, and UI layout.
+- `src/components/Die.jsx`: Presentational die component.
+- `src/main.jsx`: React root mounting.
+- `src/index.css`: Global styles.
+- `index.html`: App entry HTML.
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
+- `npm install`: Install dependencies
+- `npm run dev`: Start the development server
+- `npm run build`: Production build
+- `npm run preview`: Preview the production build locally
 
-## Expanding the ESLint configuration
+## How to Play
+1. Click “Roll” to roll all dice.
+2. Click a die to toggle “hold” on it.
+3. Keep rolling until all dice are held and show the same value.
+4. Upon victory, the “New Game” button can be used to start again.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Possible Enhancements
+- Roll counter and best score (with `localStorage`)
+- Keyboard controls for accessibility
+- Visual states for held vs. unheld dice via CSS classes
+- Memoization of components for performance on larger boards
