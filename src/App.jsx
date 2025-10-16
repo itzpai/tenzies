@@ -1,33 +1,66 @@
-import React, { useState } from 'react'
-import Pads from './Pad'
-import data from './data'
+import { nanoid } from 'nanoid'
+import Confetti from 'react-confetti'
+import { useState } from 'react'
+import Die from './components/Die'
 
 export default function App() {
-  const [padData, setPadData] = useState(data)
-  console.log(padData)
+  const [dice, setDice] = useState(generateAllNewDice())
 
-  const PadElements = padData.map(pad =>
-    <Pads key={pad.id} id={pad.id} onClick={toggle} color={pad.color} on={pad.on} />
-  )
+  const gameWon = dice.every(die => die.value === dice[0].value)
+    && dice.every(die => die.isHeld === true)
 
-  function toggle(id) {
-    setPadData(prevPadData => {
-      return prevPadData.map(pad => {
-        return ( pad.id === id 
-          ? {...pad, on: !pad.on} 
-          : pad )
-      })
-    })
+  function generateAllNewDice() {
+    return new Array(10)
+      .fill(0)
+      .map(() => ({
+        id: nanoid(),
+        value: Math.ceil(Math.random() * 6),
+        isHeld: false,
+      }))
   }
+
+  function hold(id) {
+    setDice(dice.map(die =>
+      die.id === id ? { ...die, isHeld: !die.isHeld } : die
+    ))
+  }
+
+  function roll() {
+    if (!gameWon) {
+      setDice(dice.map(die =>
+        die.isHeld ? die : { ...die, value: Math.ceil(Math.random() * 6) }
+      ))
+    }
+    else {
+      setDice(generateAllNewDice())
+    }
+  }
+
+  const diceElements = dice.map(die =>
+    <Die
+      key={die.id}
+      value={die.value}
+      isHeld={die.isHeld}
+      hold={() => hold(die.id)}
+    />
+  )
 
   return (
     <>
       <main>
-        <div className='pad-container'>
-          {PadElements}
+        {gameWon && <Confetti />}
+        <div className='text-container'>
+          <h1>Tenzies</h1>
+          <p>Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
         </div>
+        {gameWon && <p className='congrats'>Congratulations! You have won the game.</p>}
+        <div className='dice-container'>
+          {diceElements}
+        </div>
+        <button onClick={roll} className='rollBtn'>
+          {gameWon ? "New Game" : "Roll"}
+        </button>
       </main>
-      
     </>
   )
 }
