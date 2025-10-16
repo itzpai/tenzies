@@ -1,0 +1,29 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #282c34;
+}
+.pad-container {
+    display: grid;
+    grid-template-columns: repeat(2, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 10px;
+}
+button{
+    display: block;
+    border: none;
+    border-radius: 10px;
+    width: 100px;
+    height: 100px;
+    opacity: 0.1;
+}
+button.on{
+    opacity: 1;
+}
